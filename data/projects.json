@@ -1,0 +1,19 @@
+{
+  "categories": [
+    { "id": "game", "label": "Games" },
+    { "id": "tool", "label": "Tools" },
+    { "id": "misc", "label": "기타" }
+  ],
+  "projects": [
+    {
+      "id": "sample-game",
+      "title": "Sample Game",
+      "description": "샘플 게임 카드입니다. admin에서 실제 프로젝트로 교체하세요.",
+      "categoryId": "game",
+      "url": "https://example.com/sample-game",
+      "tags": ["JavaScript", "Demo"],
+      "createdAt": "2026-05-19",
+      "featured": true
+    }
+  ]
+}
