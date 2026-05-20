@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# bolong
 
-## Getting Started
+내가 만든 게임/도구/실험을 한 곳에 모은 카탈로그.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router) + TypeScript
+- Tailwind CSS v4
+- zod (data validation)
+- Vitest + Testing Library
+
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Adding or editing projects
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. `npm run dev`
+2. Open `http://localhost:3000/admin`
+3. Add / edit / delete projects and categories — changes go to `data/projects.json`
+4. `git status` to confirm the diff
+5. `git commit` and `git push`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Admin is disabled in production builds (redirects to `/`).
 
-## Learn More
+## Tests
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm test         # one-shot
+npm run test:watch
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Data shape
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See `lib/schema.ts` for the canonical zod schemas. `data/projects.json` is validated on read and on every admin write.
 
-## Deploy on Vercel
+## Project layout
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/             # Next.js App Router pages and API routes
+  page.tsx       # Home dashboard
+  about/         # About page
+  admin/         # Dev-only admin UI + API
+components/      # Header, ProjectCard, ProjectGrid, CategoryTabs, admin/*
+lib/             # schema.ts (zod), projects.ts (pure helpers), projects-io.ts (server I/O)
+data/            # projects.json — single source of truth
+public/          # Static assets, thumbnails
+tests/           # Vitest suites mirroring source layout
+docs/            # Design spec and implementation plan
+```
