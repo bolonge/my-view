@@ -3,6 +3,9 @@
 # Brainstorming visual companion artifacts
 .superpowers/
 
+# OMX harness state (unrelated tool)
+.omx/
+
 # Editor
 .vscode/
 .idea/
