@@ -1,3 +1,5 @@
+import { promises as fs } from 'node:fs';
+import path from 'node:path';
 import { NextResponse } from 'next/server';
 import { readData, writeData } from '@/lib/projects-io';
 import { ProjectSchema } from '@/lib/schema';
@@ -44,5 +46,12 @@ export async function DELETE(_req: Request, ctx: Ctx) {
   if (idx === -1) return NextResponse.json({ error: 'Not found' }, { status: 404 });
   const [removed] = data.projects.splice(idx, 1);
   await writeData(data);
+
+  // Clean up any thumbnail files we own for this project (extension may vary).
+  if (removed.thumbnail?.startsWith(`/thumbnails/${removed.id}.`)) {
+    const filename = path.basename(removed.thumbnail);
+    await fs.unlink(path.join(process.cwd(), 'public', 'thumbnails', filename)).catch(() => {});
+  }
+
   return NextResponse.json(removed);
 }

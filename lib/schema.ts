@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const CategorySchema = z.object({
-  id: z.string().min(1),
+  id: z.string().regex(/^[a-z0-9-]+$/, 'id must be lowercase letters, digits, and dashes'),
   label: z.string().min(1),
 });
 export type Category = z.infer<typeof CategorySchema>;

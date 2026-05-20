@@ -11,6 +11,11 @@ describe('CategorySchema', () => {
     const result = CategorySchema.safeParse({ id: '', label: 'Games' });
     expect(result.success).toBe(false);
   });
+
+  it('rejects ids with uppercase or spaces (slug only)', () => {
+    expect(CategorySchema.safeParse({ id: 'Game', label: 'x' }).success).toBe(false);
+    expect(CategorySchema.safeParse({ id: 'foo bar', label: 'x' }).success).toBe(false);
+  });
 });
 
 describe('ProjectSchema', () => {

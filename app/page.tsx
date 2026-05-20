@@ -4,6 +4,13 @@ import { ProjectGrid } from '@/components/ProjectGrid';
 
 const parsed = ProjectsDataSchema.parse(data);
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bolong.example.com';
+
+function absoluteUrl(url: string): string {
+  if (/^https?:\/\//.test(url)) return url;
+  return `${SITE_URL.replace(/\/$/, '')}${url}`;
+}
+
 const itemListJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -12,7 +19,7 @@ const itemListJsonLd = {
     '@type': 'ListItem',
     position: i + 1,
     name: p.title,
-    url: p.url,
+    url: absoluteUrl(p.url),
   })),
 };
 
