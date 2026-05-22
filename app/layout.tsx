@@ -3,7 +3,7 @@ import './globals.css';
 import { Header } from '@/components/Header';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bolong.example.com'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bonhong2.com'),
   title: 'bolong — 내가 만든 것들',
   description: '내가 만든 게임, 도구, 프로젝트를 한 곳에 모아놓은 카탈로그.',
   openGraph: {

@@ -4,7 +4,7 @@ import { ProjectGrid } from '@/components/ProjectGrid';
 
 const parsed = ProjectsDataSchema.parse(data);
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bolong.example.com';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bonhong2.com';
 
 function absoluteUrl(url: string): string {
   if (/^https?:\/\//.test(url)) return url;

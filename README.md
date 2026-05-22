@@ -37,6 +37,39 @@ npm run test:watch
 
 See `lib/schema.ts` for the canonical zod schemas. `data/projects.json` is validated on read and on every admin write.
 
+## Deployment (GitHub Pages, `bonhong2.com`)
+
+The repo is wired for GitHub Pages with a custom domain. Push to `master` (or `main`) and `.github/workflows/deploy.yml` builds a static export and publishes it.
+
+### One-time setup
+
+1. Create a GitHub repo (any name):
+   ```bash
+   # Option A: with the gh CLI
+   gh repo create bolong --public --source=. --remote=origin --push
+
+   # Option B: manually create on github.com, then
+   git remote add origin git@github.com:<you>/bolong.git
+   git push -u origin master
+   ```
+2. In the repo settings → **Pages**, set **Source** to **GitHub Actions**.
+3. Point DNS for `bonhong2.com` at GitHub Pages. Easiest: add an `ALIAS`/`ANAME` (or four `A` records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) at your DNS provider.
+4. On the next push, the workflow deploys to GitHub Pages and serves at `https://bonhong2.com`.
+
+### What the workflow does
+
+- Strips `app/admin/` before building (admin is dev-only and has Node-only I/O that can't run statically)
+- Runs `NEXT_STATIC_EXPORT=true NEXT_PUBLIC_SITE_URL=https://bonhong2.com npm run build`
+- Uploads the `out/` directory to GitHub Pages
+
+### Verifying locally
+
+```bash
+NEXT_STATIC_EXPORT=true NEXT_PUBLIC_SITE_URL=https://bonhong2.com npm run build
+# `out/` now contains the static site. Note: keep `app/admin/` in your local
+# checkout — it stays in dev. CI is the only place that strips it.
+```
+
 ## Project layout
 
 ```
